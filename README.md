@@ -1,5 +1,26 @@
 # Proyecto Gradual Ayudantías — Especialización en Desarrollo con IA Generativa (Accenture)
 
+## Ejecutar la API en local
+
+Abre PowerShell en la raíz de `ProyectoIA`. Si ya tienes un entorno de Python
+con las dependencias instaladas, arranca la API con este comando.
+
+```powershell
+uvicorn API.servicio.main:app --reload
+```
+
+Para preparar un entorno desde cero con Python 3.12, ejecuta estos comandos.
+
+```powershell
+py -3.12 -m venv API/.venv
+.\API\.venv\Scripts\python.exe -m pip install -r API/requirements-dev.txt
+.\API\.venv\Scripts\python.exe -m uvicorn API.servicio.main:app --reload
+```
+
+Cuando Uvicorn confirme el arranque, abre [la ruta de salud](http://127.0.0.1:8000/salud)
+o [Swagger](http://127.0.0.1:8000/docs). Los casos de prueba y las rutas de la tienda
+están en [la guía de la API](API/README.md).
+
 ## Actualizacion hasta el bloque 32
 
 El asistente de tienda incorpora indexacion con fuentes, RAG con citas, evaluacion

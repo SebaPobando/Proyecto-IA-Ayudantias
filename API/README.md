@@ -4,12 +4,11 @@ ProyectoIA expone su catálogo y su flujo RAG con FastAPI. La actividad comprueb
 
 ## Ejecutar desde ProyectoIA
 
-Abre PowerShell en la raíz de `ProyectoIA`, donde están `src/` y `API/`. Usa Python 3.12 para reproducir el entorno de verificación. Los dos pasos de instalación preparan las dependencias del proyecto y aplican después las cinco versiones fijas de la lección al entorno de este bloque.
+Abre PowerShell en la raíz de `ProyectoIA`, donde están `src/` y `API/`. Usa Python 3.12 para reproducir el entorno de verificación. El archivo requirements-dev.txt instala las dependencias de ejecución de la API y añade el cliente y las herramientas de prueba.
 
 ```powershell
 py -3.12 -m venv API/.venv
-.\API\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\API\.venv\Scripts\python.exe -m pip install -r API/requirements.txt
+.\API\.venv\Scripts\python.exe -m pip install -r API/requirements-dev.txt
 .\API\.venv\Scripts\python.exe -m pytest -q API/tests
 ```
 
