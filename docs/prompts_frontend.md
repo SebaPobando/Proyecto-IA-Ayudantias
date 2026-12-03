@@ -95,4 +95,54 @@ Con esto, actualiza el roadmap si alguna decisión lo cambia y comienza con el p
 
 ---
 
+## Bloque 39 · Frontend Jengismart (2): Vite, proxy y diseño de la tienda
+
+**Grabación:** `Bloque 39 · Frontend Jengismart (2) - Vite, proxy y diseño de la tienda`
+
+> En esta ayudantía aplicamos el paso 1 (backend: más productos y `GET /productos`), creamos el proyecto de React con Vite (paso 2) y armamos el sistema de diseño y el encabezado (paso 3). Los prompts de hoy son cortos porque el roadmap ya está acordado: su trabajo es **informar qué resultó** y pedir el siguiente paso.
+
+### 4. Informar el resultado del paso anterior y pedir la estructura base con Vite
+
+**Para qué sirve:** cerrar el paso 1 y avanzar al paso 2 (crear `frontend/` con Vite y configurar el proxy hacia FastAPI). Un "sigamos" a secas funciona, pero si le das a la IA los resultados de tus pruebas y la versión de Node, puede detectar problemas antes de entregarte el código nuevo. Además, pedirle que revise el estado del repo evita que construya sobre algo que no aplicaste.
+
+**Antes de usarlo:** aplica los cambios del paso 1, ejecuta las pruebas que te indicó la IA y anota la salida de `node -v`.
+
+```text
+Apliqué el paso 1. Estos son los resultados:
+- pytest -q API/tests: [N passed / pega aquí el error si falló]
+- pytest -q tests: [N passed / pega aquí el error si falló]
+- GET /productos en el navegador: [funciona y muestra N productos / qué viste]
+- node -v: [tu versión]
+
+Antes de seguir, revisa el estado de mi repositorio (rama, último commit y cambios pendientes) y confirma que el paso 1 quedó bien aplicado.
+
+Luego continúa con el paso 2 del roadmap: crear el proyecto de React con Vite dentro de frontend/ y configurar el proxy hacia la API. Mantén el mismo formato de los pasos anteriores:
+- Un mapa en ASCII con los archivos que se crean, se modifican y se borran.
+- Los comandos exactos para generar el proyecto, explicando cada opción.
+- El código completo de cada archivo que haya que cambiar, con su ruta y su explicación.
+- Las pruebas para verificar que funciona, incluida una prueba con el backend apagado.
+- El commit para guardar el paso.
+```
+
+### 5. Confirmar que todo funcionó y pedir el sistema de diseño
+
+**Para qué sirve:** avanzar al paso 3, donde se define la identidad visual de la tienda: variables CSS (colores, fuentes y espaciados), estilos globales, el encabezado y el indicador de estado de la API. Aquí conviene recordarle a la IA el estilo que buscas y las reglas de diseño, porque es el paso que más se nota en la entrega.
+
+**Antes de usarlo:** prueba todo lo que pidió el paso 2 (página en `localhost:5173`, proxy, prueba con el backend apagado y `npm run lint`) y haz el commit.
+
+```text
+El paso 2 funcionó: [resume lo que verificaste, por ejemplo: la página muestra "API en línea", /api/productos responde por el proxy, con el backend apagado aparece el error 502 y npm run lint termina sin errores]. Ya hice el commit.
+
+Sigamos con el paso 3: el sistema de diseño y el encabezado de [NombreTienda].
+- Estilo: [tienda de electrónica, tema oscuro, con un color de acento].
+- Usa CSS propio con variables en un archivo de tokens: ningún componente debe escribir colores ni medidas a mano.
+- El encabezado lleva la marca, la navegación y un indicador de estado que consulte /salud y muestre si la API está en línea.
+- Ningún componente debe llamar a fetch directamente: las llamadas a la API van en un archivo cliente.
+- Cuida la accesibilidad: contraste suficiente, foco visible con teclado y textos para lectores de pantalla.
+
+Como siempre, entrégame el mapa en ASCII, la ruta y el código completo de cada archivo, su explicación, cómo probarlo (incluido cómo se ve con la API apagada) y el commit.
+```
+
+---
+
 <!-- Los siguientes prompts se agregan debajo, en orden de ayudantía -->
