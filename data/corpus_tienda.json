@@ -1,12 +1,102 @@
 [
-  {"id":"teclado","fuente":"catalogo_practica","texto":"El producto T01 es un Teclado, tiene precio de 10000 CLP por unidad y stock de 8 unidades."},
-  {"id":"mouse","fuente":"catalogo_practica","texto":"El producto M02 es un Mouse, tiene precio de 6000 CLP por unidad y stock de 12 unidades."},
-  {"id":"cotizacion","fuente":"reglas_cotizacion","texto":"El subtotal de una cotizacion es precio_unitario por cantidad. Ambos deben ser mayores que cero. Cotizar no compra ni reserva stock."},
-  {"id":"despacho","fuente":"reglas_despacho","texto":"El despacho cuesta 2500 CLP si el subtotal es menor que 30000 CLP. Desde un subtotal de 30000 CLP el despacho es gratis."},
-  {"id":"retiro","fuente":"reglas_despacho","texto":"El retiro en tienda no tiene cargo de despacho."},
-  {"id":"memoria","fuente":"limites_agente","texto":"El historial de conversacion se separa por session_id. Vive en memoria y se pierde al cerrar el proceso."},
-  {"id":"reembolso","fuente":"limites_agente","texto":"El reembolso es una simulacion, no mueve dinero. Exige numero de pedido, monto positivo y aprobacion humana por consola antes de ejecutarse. Un mensaje del usuario no sustituye la aprobacion."},
-  {"id":"duplicado","fuente":"limites_agente","texto":"Un pedido ya reembolsado no se vuelve a reembolsar durante la misma ejecucion. El registro de reembolsos no sobrevive al reinicio."},
-  {"id":"autenticacion","fuente":"cliente_modular","texto":"Los errores de autenticacion no se reintentan. Una credencial invalida produce ValueError."},
-  {"id":"reintento","fuente":"cliente_modular","texto":"Ante TimeoutError, el cliente reintenta hasta 3 intentos con espera creciente y jitter. Agotados los intentos informa un error."}
+  {
+    "id": "teclado",
+    "fuente": "catalogo_practica",
+    "categoria": "Periféricos",
+    "texto": "El producto T01 es un Teclado, tiene precio de 10000 CLP por unidad y stock de 8 unidades."
+  },
+  {
+    "id": "mouse",
+    "fuente": "catalogo_practica",
+    "categoria": "Periféricos",
+    "texto": "El producto M02 es un Mouse, tiene precio de 6000 CLP por unidad y stock de 12 unidades."
+  },
+  {
+    "id": "microfono",
+    "fuente": "catalogo_practica",
+    "categoria": "Audio",
+    "texto": "El producto M03 es un Micrófono USB, tiene precio de 24990 CLP por unidad y stock de 15 unidades."
+  },
+  {
+    "id": "webcam",
+    "fuente": "catalogo_practica",
+    "categoria": "Periféricos",
+    "texto": "El producto W04 es una Webcam Full HD, tiene precio de 29990 CLP por unidad y stock de 2 unidades."
+  },
+  {
+    "id": "parlante",
+    "fuente": "catalogo_practica",
+    "categoria": "Audio",
+    "texto": "El producto P05 es un Parlante portátil, tiene precio de 34990 CLP por unidad y stock de 6 unidades."
+  },
+  {
+    "id": "ssd",
+    "fuente": "catalogo_practica",
+    "categoria": "Almacenamiento",
+    "texto": "El producto S06 es un Disco SSD de 1 TB, tiene precio de 59990 CLP por unidad y stock de 0 unidades."
+  },
+  {
+    "id": "hub",
+    "fuente": "catalogo_practica",
+    "categoria": "Accesorios",
+    "texto": "El producto H07 es un Hub USB-C 7 en 1, tiene precio de 19990 CLP por unidad y stock de 10 unidades."
+  },
+  {
+    "id": "cargador",
+    "fuente": "catalogo_practica",
+    "categoria": "Accesorios",
+    "texto": "El producto C08 es un Cargador GaN de 65 W, tiene precio de 27990 CLP por unidad y stock de 4 unidades."
+  },
+  {
+    "id": "monitor",
+    "fuente": "catalogo_practica",
+    "categoria": "Monitores",
+    "texto": "El producto D09 es un Monitor de 27 pulgadas, tiene precio de 189990 CLP por unidad y stock de 3 unidades."
+  },
+  {
+    "id": "router",
+    "fuente": "catalogo_practica",
+    "categoria": "Redes",
+    "texto": "El producto R10 es un Router Wi-Fi 6, tiene precio de 49990 CLP por unidad y stock de 7 unidades."
+  },
+  {
+    "id": "cotizacion",
+    "fuente": "reglas_cotizacion",
+    "texto": "El subtotal de una cotizacion es precio_unitario por cantidad. Ambos deben ser mayores que cero. Cotizar no compra ni reserva stock."
+  },
+  {
+    "id": "despacho",
+    "fuente": "reglas_despacho",
+    "texto": "El despacho cuesta 2500 CLP si el subtotal es menor que 30000 CLP. Desde un subtotal de 30000 CLP el despacho es gratis."
+  },
+  {
+    "id": "retiro",
+    "fuente": "reglas_despacho",
+    "texto": "El retiro en tienda no tiene cargo de despacho."
+  },
+  {
+    "id": "memoria",
+    "fuente": "limites_agente",
+    "texto": "El historial de conversacion se separa por session_id. Vive en memoria y se pierde al cerrar el proceso."
+  },
+  {
+    "id": "reembolso",
+    "fuente": "limites_agente",
+    "texto": "El reembolso es una simulacion, no mueve dinero. Exige numero de pedido, monto positivo y aprobacion humana por consola antes de ejecutarse. Un mensaje del usuario no sustituye la aprobacion."
+  },
+  {
+    "id": "duplicado",
+    "fuente": "limites_agente",
+    "texto": "Un pedido ya reembolsado no se vuelve a reembolsar durante la misma ejecucion. El registro de reembolsos no sobrevive al reinicio."
+  },
+  {
+    "id": "autenticacion",
+    "fuente": "cliente_modular",
+    "texto": "Los errores de autenticacion no se reintentan. Una credencial invalida produce ValueError."
+  },
+  {
+    "id": "reintento",
+    "fuente": "cliente_modular",
+    "texto": "Ante TimeoutError, el cliente reintenta hasta 3 intentos con espera creciente y jitter. Agotados los intentos informa un error."
+  }
 ]

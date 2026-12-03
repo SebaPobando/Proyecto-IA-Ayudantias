@@ -35,6 +35,22 @@ CASOS = [
         "estado": 200, "contiene": '"fuentes":["reglas_despacho"]',
     },
     {
+        "id": "V-07", "descripcion": "Listado completo del catálogo",
+        "metodo": "GET", "ruta": "/productos",
+        "estado": 200, "contiene": '"codigo":"R10"',
+    },
+    {
+        "id": "V-08", "descripcion": "Un producto agotado existe y se informa con stock 0",
+        "metodo": "GET", "ruta": "/productos/S06",
+        "estado": 200, "contiene": '"stock":0',
+    },
+    {
+        "id": "V-09", "descripcion": "RF-02: precio de un producto nuevo nombrado sin código",
+        "metodo": "POST", "ruta": "/consultas",
+        "json": {"pregunta": "¿Qué precio tiene el monitor?"},
+        "estado": 200, "contiene": "189990 CLP",
+    },
+    {
         "id": "I-01", "descripcion": "Falta la pregunta obligatoria",
         "metodo": "POST", "ruta": "/consultas", "json": {},
         "estado": 422, "contiene": "Field required",

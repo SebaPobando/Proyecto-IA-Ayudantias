@@ -40,6 +40,15 @@ def consultar(consulta: Consulta, request: Request) -> Respuesta:
     """FastAPI valida el cuerpo antes de entregar la pregunta al flujo RAG."""
     return request.app.state.tienda.responder(consulta.pregunta)
 
+@app.get(
+    "/productos",
+    response_model=list[Producto],
+    summary="Listar el catálogo de la tienda",
+    responses={500: ERROR_INTERNO},
+)
+def listar_productos(request: Request) -> list[Producto]:
+    """Entrega todas las fichas para que el frontend arme la vitrina."""
+    return request.app.state.tienda.listar_productos()
 
 @app.get(
     "/productos/{codigo}",

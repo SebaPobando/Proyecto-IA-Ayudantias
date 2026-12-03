@@ -23,6 +23,10 @@ class Respuesta(BaseModel):
 
 class Producto(BaseModel):
     codigo: str = Field(description="Código del producto del catálogo.")
+    nombre: str = Field(description="Nombre comercial del producto.")
+    categoria: str | None = Field(default=None, description="Categoría para agrupar el catálogo.")
+    precio: int = Field(ge=0, description="Precio unitario en CLP.")
+    stock: int = Field(ge=0, description="Unidades disponibles; 0 significa agotado.")
     descripcion: str = Field(description="Texto de la ficha con el precio y las existencias.")
     fuente: str = Field(description="Identificador de la fuente del catálogo.")
 
