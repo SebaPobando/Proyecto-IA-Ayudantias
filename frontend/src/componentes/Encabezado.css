@@ -1,0 +1,95 @@
+/* Barra superior fija con la marca, la navegación y el estado del servicio. */
+
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--color-borde);
+    background: rgb(11 15 20 / 0.85);
+    backdrop-filter: blur(10px);
+}
+
+.encabezado__fila {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-5);
+    min-height: var(--alto-encabezado);
+}
+
+/* Marca: ícono + nombre */
+.marca {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    color: var(--color-acento);
+}
+
+.marca:hover {
+    text-decoration: none;
+}
+
+.marca__icono {
+    width: 2rem;
+    height: 2rem;
+}
+
+.marca__nombre {
+    color: var(--color-texto);
+    font-size: var(--texto-lg);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.marca__acento {
+    color: var(--color-acento);
+}
+
+/* Navegación: ocupa el espacio libre y empuja el estado hacia la derecha */
+.navegacion {
+    flex: 1;
+}
+
+.navegacion ul {
+    display: flex;
+    gap: var(--espacio-1);
+    padding: 0;
+    list-style: none;
+}
+
+.navegacion a {
+    display: block;
+    padding: var(--espacio-2) var(--espacio-3);
+    border-radius: var(--radio-sm);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+    font-weight: 500;
+    transition:
+        color var(--transicion),
+        background-color var(--transicion);
+}
+
+.navegacion a:hover {
+    background: var(--color-superficie-alta);
+    color: var(--color-texto);
+    text-decoration: none;
+}
+
+/* En pantallas angostas la navegación baja a una segunda fila desplazable */
+@media (max-width: 720px) {
+    .encabezado__fila {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: var(--espacio-2);
+        padding-block: var(--espacio-3);
+    }
+
+    .navegacion {
+        order: 3;
+        flex-basis: 100%;
+        overflow-x: auto;
+    }
+
+    .navegacion ul {
+        width: max-content;
+    }
+}

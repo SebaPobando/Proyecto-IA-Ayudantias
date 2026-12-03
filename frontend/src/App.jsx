@@ -1,25 +1,63 @@
-import { useEffect, useState } from 'react'
+import Encabezado from './componentes/Encabezado.jsx'
+import './App.css'
 
-// Componente TEMPORAL del paso 2: solo comprueba que el proxy llega a FastAPI.
-// En los pasos 3 y 4 se reemplaza por la tienda real y el cliente de la API.
+// Secciones que se completan en los próximos pasos del roadmap.
+const SECCIONES_PENDIENTES = [
+  { id: 'catalogo', titulo: 'Catálogo', paso: 'P5', detalle: 'Grilla con los productos que entrega GET /productos.' },
+  { id: 'buscar', titulo: 'Buscar por código', paso: 'P6', detalle: 'Ficha de un producto con GET /productos/{codigo}.' },
+  { id: 'asistente', titulo: 'Asistente', paso: 'P7', detalle: 'Preguntas al RAG con POST /consultas, con fuentes y trace_id.' },
+]
+
+const BENEFICIOS = ['Catálogo en vivo desde la API', 'Asistente que cita sus fuentes', 'Retiro en tienda']
+
+// Se calcula una vez al cargar el módulo, no en cada renderizado.
+const ANIO_ACTUAL = new Date().getFullYear()
+
 function App() {
-  const [estado, setEstado] = useState('Comprobando conexión…')
-
-  useEffect(() => {
-    fetch('/api/salud')
-      .then((respuesta) => {
-        if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`)
-        return respuesta.json()
-      })
-      .then((datos) => setEstado(`API en línea: ${JSON.stringify(datos)}`))
-      .catch((error) => setEstado(`Sin conexión con la API (${error.message})`))
-  }, [])
-
   return (
-    <main>
-      <h1>Jengismart</h1>
-      <p>{estado}</p>
-    </main>
+    <>
+      <Encabezado />
+
+      <main id="inicio">
+        <section className="portada contenedor" aria-labelledby="titulo-portada">
+          <p className="portada__etiqueta mono">// tienda de electrónica</p>
+          <h1 id="titulo-portada" className="portada__titulo">
+            Tecnología al día, <span className="portada__resalte">respuestas con fuente.</span>
+          </h1>
+          <p className="portada__bajada">
+            Revisa el catálogo, busca un producto por su código o pregúntale al asistente: cada respuesta
+            indica de dónde sale la información.
+          </p>
+          <ul className="portada__beneficios">
+            {BENEFICIOS.map((beneficio) => (
+              <li key={beneficio}>{beneficio}</li>
+            ))}
+          </ul>
+          <a className="boton" href="#catalogo">
+            Ver catálogo
+          </a>
+        </section>
+
+        {SECCIONES_PENDIENTES.map((seccion) => (
+          <section key={seccion.id} id={seccion.id} className="seccion contenedor" aria-labelledby={`titulo-${seccion.id}`}>
+            <h2 id={`titulo-${seccion.id}`} className="seccion__titulo">
+              {seccion.titulo}
+            </h2>
+            <div className="pendiente">
+              <span className="pendiente__paso mono">{seccion.paso}</span>
+              <p>{seccion.detalle}</p>
+            </div>
+          </section>
+        ))}
+      </main>
+
+      <footer className="pie">
+        <div className="contenedor pie__fila">
+          <span>© {ANIO_ACTUAL} Jengismart</span>
+          <span>Proyecto de la Especialización en IA · Datos de práctica</span>
+        </div>
+      </footer>
+    </>
   )
 }
 

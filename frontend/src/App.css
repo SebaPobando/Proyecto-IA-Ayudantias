@@ -1,0 +1,96 @@
+/* Distribución de la página: portada, secciones y pie. */
+
+/* Portada */
+.portada {
+    padding-block: var(--espacio-8) var(--espacio-7);
+}
+
+.portada__etiqueta {
+    margin-bottom: var(--espacio-4);
+    color: var(--color-acento);
+    font-size: var(--texto-sm);
+}
+
+.portada__titulo {
+    max-width: 16ch;
+    font-size: var(--texto-portada);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+}
+
+.portada__resalte {
+    background: linear-gradient(90deg, var(--color-acento), var(--color-ok));
+    background-clip: text;
+    color: transparent;
+}
+
+.portada__bajada {
+    max-width: 58ch;
+    margin-block: var(--espacio-5);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-lg);
+}
+
+.portada__beneficios {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+    margin-bottom: var(--espacio-6);
+    padding: 0;
+    list-style: none;
+}
+
+.portada__beneficios li {
+    padding: var(--espacio-1) var(--espacio-3);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-pildora);
+    background: var(--color-superficie);
+    font-size: var(--texto-sm);
+}
+
+/* Secciones */
+.seccion {
+    padding-block: var(--espacio-7);
+    border-top: 1px solid var(--color-borde);
+}
+
+.seccion__titulo {
+    margin-bottom: var(--espacio-5);
+    font-size: var(--texto-xl);
+}
+
+/* Aviso de sección pendiente; se borra cuando la sección se implementa */
+.pendiente {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-4);
+    padding: var(--espacio-6);
+    border: 1px dashed var(--color-borde);
+    border-radius: var(--radio-md);
+    color: var(--color-texto-suave);
+}
+
+.pendiente__paso {
+    padding: var(--espacio-1) var(--espacio-2);
+    border-radius: var(--radio-sm);
+    background: var(--color-superficie-alta);
+    color: var(--color-acento);
+    font-size: var(--texto-sm);
+}
+
+/* Pie de página */
+.pie {
+    margin-top: var(--espacio-7);
+    border-top: 1px solid var(--color-borde);
+    background: var(--color-superficie);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+}
+
+.pie__fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--espacio-2);
+    padding-block: var(--espacio-5);
+}

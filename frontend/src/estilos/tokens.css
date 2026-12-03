@@ -1,0 +1,55 @@
+/* Tokens de diseño de Jengismart.
+   Todo color, fuente o medida de la tienda sale de aquí: para cambiar
+   el aspecto completo basta con editar este archivo. */
+:root {
+    /* Superficies: del fondo de la página a las tarjetas más elevadas */
+    --color-fondo: #0b0f14;
+    --color-superficie: #121821;
+    --color-superficie-alta: #1a2230;
+    --color-borde: #243044;
+
+    /* Texto */
+    --color-texto: #e6edf3;
+    --color-texto-suave: #8b98a9;
+
+    /* Acento de marca y colores de estado */
+    --color-acento: #22d3ee;
+    --color-acento-fuerte: #06b6d4;
+    --color-sobre-acento: #04141a;
+    --color-ok: #a3e635;
+    --color-alerta: #fbbf24;
+    --color-peligro: #f87171;
+
+    /* Tipografía: la segunda fuente de cada lista es el respaldo sin internet */
+    --fuente-base: 'Space Grotesk', system-ui, 'Segoe UI', sans-serif;
+    --fuente-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+    --texto-xs: 0.75rem;
+    --texto-sm: 0.875rem;
+    --texto-md: 1rem;
+    --texto-lg: 1.25rem;
+    --texto-xl: 1.75rem;
+    --texto-portada: clamp(2.25rem, 5vw + 1rem, 3.75rem);
+
+    /* Espaciado en una escala de 4 px */
+    --espacio-1: 0.25rem;
+    --espacio-2: 0.5rem;
+    --espacio-3: 0.75rem;
+    --espacio-4: 1rem;
+    --espacio-5: 1.5rem;
+    --espacio-6: 2rem;
+    --espacio-7: 3rem;
+    --espacio-8: 4rem;
+
+    /* Bordes, sombras y movimiento */
+    --radio-sm: 6px;
+    --radio-md: 12px;
+    --radio-lg: 20px;
+    --radio-pildora: 999px;
+    --sombra: 0 12px 32px rgb(0 0 0 / 0.4);
+    --brillo-acento: 0 0 0 1px rgb(34 211 238 / 0.4), 0 0 24px rgb(34 211 238 / 0.2);
+    --transicion: 160ms ease;
+
+    /* Diseño */
+    --ancho-max: 1200px;
+    --alto-encabezado: 4.5rem;
+}
