@@ -1,9 +1,9 @@
+import Catalogo from './componentes/Catalogo.jsx'
 import Encabezado from './componentes/Encabezado.jsx'
 import './App.css'
 
 // Secciones que se completan en los próximos pasos del roadmap.
 const SECCIONES_PENDIENTES = [
-  { id: 'catalogo', titulo: 'Catálogo', paso: 'P5', detalle: 'Grilla con los productos que entrega GET /productos.' },
   { id: 'buscar', titulo: 'Buscar por código', paso: 'P6', detalle: 'Ficha de un producto con GET /productos/{codigo}.' },
   { id: 'asistente', titulo: 'Asistente', paso: 'P7', detalle: 'Preguntas al RAG con POST /consultas, con fuentes y trace_id.' },
 ]
@@ -36,6 +36,13 @@ function App() {
           <a className="boton" href="#catalogo">
             Ver catálogo
           </a>
+        </section>
+
+        <section id="catalogo" className="seccion contenedor" aria-labelledby="titulo-catalogo">
+          <h2 id="titulo-catalogo" className="seccion__titulo">
+            Catálogo
+          </h2>
+          <Catalogo />
         </section>
 
         {SECCIONES_PENDIENTES.map((seccion) => (

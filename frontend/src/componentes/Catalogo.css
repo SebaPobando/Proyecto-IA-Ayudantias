@@ -1,0 +1,115 @@
+/* Catálogo: barra de filtros, grilla de tarjetas y estados de carga y error. */
+
+.catalogo__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-3);
+    margin-bottom: var(--espacio-5);
+}
+
+.catalogo__conteo {
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+}
+
+/* Grilla adaptable: tantas columnas de al menos 220 px como quepan */
+.catalogo__grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--espacio-4);
+    padding: 0;
+    list-style: none;
+}
+
+/* Cada tarjeta ocupa todo el alto de su celda, así la fila queda pareja */
+.catalogo__grilla>li {
+    display: flex;
+}
+
+.catalogo__grilla>li>.tarjeta {
+    flex: 1;
+}
+
+/* Botones de filtro con forma de píldora; aria-pressed marca el activo */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-2);
+}
+
+.filtro {
+    padding: var(--espacio-1) var(--espacio-3);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-pildora);
+    background: var(--color-superficie);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+    cursor: pointer;
+    transition:
+        border-color var(--transicion),
+        color var(--transicion);
+}
+
+.filtro:hover {
+    border-color: var(--color-acento);
+    color: var(--color-texto);
+}
+
+.filtro[aria-pressed='true'] {
+    border-color: var(--color-acento);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    font-weight: 700;
+}
+
+/* Tarjeta fantasma mientras llega el catálogo */
+.tarjeta-carga {
+    height: 17rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    background: linear-gradient(100deg,
+            transparent 30%,
+            rgb(255 255 255 / 0.05) 50%,
+            transparent 70%) var(--color-superficie);
+    background-size: 200% 100%;
+    animation: brillo-carga 1.4s linear infinite;
+}
+
+@keyframes brillo-carga {
+    from {
+        background-position: 150% 0;
+    }
+
+    to {
+        background-position: -50% 0;
+    }
+}
+
+/* Avisos de error o catálogo vacío */
+.aviso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-4);
+    padding: var(--espacio-5);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    background: var(--color-superficie);
+    color: var(--color-texto-suave);
+}
+
+.aviso--error {
+    border-color: rgb(248 113 113 / 0.4);
+    color: var(--color-peligro);
+}
+
+/* En teléfonos, dos columnas fijas: con una sola cada tarjeta quedaría muy alta */
+@media (max-width: 520px) {
+    .catalogo__grilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--espacio-3);
+    }
+}

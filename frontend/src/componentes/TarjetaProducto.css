@@ -1,0 +1,129 @@
+/* Tarjeta de producto: vitrina con ícono arriba y datos abajo. */
+
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    background: var(--color-superficie);
+    transition:
+        border-color var(--transicion),
+        box-shadow var(--transicion),
+        transform var(--transicion);
+}
+
+.tarjeta:hover {
+    border-color: var(--color-acento);
+    box-shadow: var(--brillo-acento);
+    transform: translateY(-2px);
+}
+
+/* Vitrina: zona superior con el ícono, sobre un degradado tenue */
+.tarjeta__vitrina {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border-bottom: 1px solid var(--color-borde);
+    background: radial-gradient(circle at 50% 40%, rgb(34 211 238 / 0.14), transparent 65%), var(--color-superficie-alta);
+    color: var(--color-acento);
+}
+
+.tarjeta__icono {
+    width: 3.5rem;
+    height: 3.5rem;
+}
+
+.tarjeta__codigo {
+    position: absolute;
+    top: var(--espacio-2);
+    right: var(--espacio-2);
+    padding: 0 var(--espacio-2);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-sm);
+    background: var(--color-fondo);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-xs);
+}
+
+.tarjeta__cuerpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--espacio-1);
+    padding: var(--espacio-4);
+}
+
+.tarjeta__categoria {
+    color: var(--color-texto-suave);
+    font-size: var(--texto-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.tarjeta__nombre {
+    font-size: var(--texto-md);
+    font-weight: 500;
+}
+
+/* margin-top: auto empuja precio y stock al fondo: quedan alineados entre tarjetas */
+.tarjeta__precio {
+    margin-top: auto;
+    padding-top: var(--espacio-2);
+    font-size: var(--texto-lg);
+    font-weight: 600;
+}
+
+/* Producto agotado: la vitrina pierde color y el precio se atenúa */
+.tarjeta--agotado .tarjeta__vitrina {
+    color: var(--color-texto-suave);
+    filter: grayscale(1);
+}
+
+.tarjeta--agotado .tarjeta__precio {
+    color: var(--color-texto-suave);
+}
+
+/* Etiqueta de stock con su punto de color */
+.stock {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    font-size: var(--texto-sm);
+}
+
+.stock__punto {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.stock--disponible {
+    color: var(--color-ok);
+}
+
+.stock--bajo {
+    color: var(--color-alerta);
+}
+
+.stock--agotado {
+    color: var(--color-peligro);
+}
+
+/* Tarjeta compacta para la grilla de dos columnas en teléfonos */
+@media (max-width: 520px) {
+    .tarjeta__icono {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    .tarjeta__cuerpo {
+        padding: var(--espacio-3);
+    }
+
+    .tarjeta__precio {
+        font-size: var(--texto-md);
+    }
+}
