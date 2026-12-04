@@ -145,4 +145,51 @@ Como siempre, entrégame el mapa en ASCII, la ruta y el código completo de cada
 
 ---
 
+## Bloque 40 · Frontend Jengismart (3): cliente de la API y catálogo
+
+**Grabación:** `Bloque 40 · Frontend Jengismart (3) - Cliente de la API y catálogo`
+
+> En esta ayudantía completamos la capa de acceso a la API (paso 4: una función por endpoint, manejo de errores, tiempo máximo de espera y cancelación) y armamos el catálogo (paso 5: tarjetas de producto, filtros por categoría, formato de precios y estados de carga, error y vacío).
+
+### 6. Pedir la capa de acceso a la API
+
+**Para qué sirve:** centralizar en un solo archivo (`api/cliente.js`) todas las llamadas al backend, con una función por endpoint y un único lugar que traduce los errores. Así ningún componente usa `fetch` directamente, y si la API cambia, se corrige en un solo archivo. Es la base que usarán el catálogo, la ficha por código y el chat.
+
+**Antes de usarlo:** el paso 3 debe estar funcionando y con su commit. Ten a mano cómo responde tu API cuando hay un error (en este proyecto: `codigo`, `mensaje` y `campos`).
+
+```text
+Sigamos con el paso 4: la capa de acceso a la API. Antes de empezar, revisa el estado de mi repositorio y confirma que el paso 3 quedó guardado.
+
+Amplía src/api/cliente.js con estas reglas:
+- Una función por endpoint de la API: [GET /salud, GET /productos, GET /productos/{codigo}, POST /consultas].
+- Un solo lugar que convierta las respuestas de error de la API (formato [codigo / mensaje / campos]) en errores de JavaScript con un mensaje claro para el usuario.
+- Distinguir los tres tipos de falla: la API respondió con error, la API no responde (sin conexión) y la petición tardó demasiado.
+- Un tiempo máximo de espera por petición y la posibilidad de cancelar una petición cuando el componente ya no la necesita.
+- Ningún componente debe llamar a fetch directamente.
+
+Entrégame el código completo del archivo, la explicación de cada función y una forma de probar cada endpoint desde la consola del navegador, incluyendo un caso válido y casos inválidos (por ejemplo [T01, ABC y Z99]). Termina con el commit.
+```
+
+### 7. Pedir el catálogo de productos
+
+**Para qué sirve:** construir la vitrina de la tienda: la grilla de tarjetas con nombre, código, precio y stock, más los filtros por categoría. El prompt insiste en los **estados de la interfaz** (cargando, error y vacío) porque son lo que distingue un frontend sólido de uno que muestra una pantalla en blanco cuando algo falla.
+
+**Antes de usarlo:** prueba en la consola del navegador las funciones del paso 4 y haz el commit.
+
+```text
+El paso 4 funcionó: [resume lo que probaste, por ejemplo: listarProductos devuelve los N productos, obtenerProducto('Z99') muestra el error 404 con su mensaje y con la API apagada aparece el error de conexión]. Ya hice el commit.
+
+Sigamos con el paso 5: el catálogo de productos de [NombreTienda].
+- Una grilla de tarjetas. Cada tarjeta muestra el nombre, el código, la categoría, el precio y una etiqueta de stock.
+- Precios en formato chileno (por ejemplo $10.000) y la lógica de formato en un archivo de utilidades, no dentro de los componentes.
+- Tres niveles de stock con su color del sistema de diseño: disponible, pocas unidades ([umbral, por ejemplo 3 o menos]) y agotado.
+- Filtros por categoría.
+- Estados de la interfaz: cargando, error (con opción de reintentar) y vacío.
+- Usa las funciones de src/api/cliente.js y los tokens CSS del paso 3, y que se vea bien en el celular.
+
+Entrégame el mapa en ASCII, la ruta y el código completo de cada archivo, su explicación, cómo probarlo (incluido qué se ve con la API apagada) y el commit.
+```
+
+---
+
 <!-- Los siguientes prompts se agregan debajo, en orden de ayudantía -->
