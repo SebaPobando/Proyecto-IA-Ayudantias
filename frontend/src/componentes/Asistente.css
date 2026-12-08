@@ -1,0 +1,197 @@
+/* Panel del asistente: cabecera, historial con desplazamiento propio y formulario. */
+
+.asistente {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-lg);
+    background: var(--color-superficie);
+}
+
+.asistente__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-3);
+    padding: var(--espacio-4) var(--espacio-5);
+    border-bottom: 1px solid var(--color-borde);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+}
+
+.asistente__limpiar {
+    padding: var(--espacio-1) var(--espacio-3);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-pildora);
+    background: transparent;
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+    cursor: pointer;
+}
+
+.asistente__limpiar:hover:not(:disabled) {
+    border-color: var(--color-acento);
+    color: var(--color-texto);
+}
+
+/* Alto fijo: la conversación se desplaza dentro de la caja, no mueve la página */
+.asistente__historial {
+    height: 26rem;
+    overflow-y: auto;
+    padding: var(--espacio-5);
+    scroll-behavior: smooth;
+}
+
+.asistente__mensajes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-4);
+    padding: 0;
+    list-style: none;
+}
+
+/* Estado inicial: sugerencias en el centro */
+.asistente__vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espacio-4);
+    height: 100%;
+    color: var(--color-texto-suave);
+    text-align: center;
+}
+
+.asistente__sugerencias {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espacio-2);
+    max-width: 40rem;
+}
+
+.asistente__sugerencia {
+    padding: var(--espacio-2) var(--espacio-4);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-pildora);
+    background: var(--color-superficie-alta);
+    color: var(--color-texto);
+    font-size: var(--texto-sm);
+    cursor: pointer;
+    transition: border-color var(--transicion);
+}
+
+.asistente__sugerencia:hover {
+    border-color: var(--color-acento);
+}
+
+/* Indicador "Buscando en el catálogo…" con tres puntos animados */
+.asistente__escribiendo {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-3);
+    margin-top: var(--espacio-4);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+}
+
+.asistente__puntos {
+    display: inline-flex;
+    gap: 0.25rem;
+}
+
+.asistente__puntos span {
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--color-acento);
+    animation: salto 1s ease-in-out infinite;
+}
+
+.asistente__puntos span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.asistente__puntos span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes salto {
+
+    0%,
+    80%,
+    100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+
+    40% {
+        opacity: 1;
+        transform: translateY(-0.25rem);
+    }
+}
+
+/* Formulario fijo al fondo del panel */
+.asistente__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+    padding: var(--espacio-4) var(--espacio-5);
+    border-top: 1px solid var(--color-borde);
+    background: var(--color-superficie-alta);
+}
+
+.asistente__campo {
+    resize: vertical;
+    min-height: 3.5rem;
+}
+
+.asistente__pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-3);
+}
+
+.asistente__mensaje {
+    flex: 1;
+    color: var(--color-texto-suave);
+    font-size: var(--texto-xs);
+}
+
+.asistente__mensaje--error {
+    color: var(--color-peligro);
+    font-size: var(--texto-sm);
+}
+
+.asistente__contador {
+    color: var(--color-texto-suave);
+    font-size: var(--texto-xs);
+}
+
+.asistente__contador--excedido {
+    color: var(--color-peligro);
+}
+
+@media (max-width: 520px) {
+    .asistente__historial {
+        height: 22rem;
+        padding: var(--espacio-4);
+    }
+
+    .asistente__cabecera,
+    .asistente__formulario {
+        padding-inline: var(--espacio-4);
+    }
+
+    /* La ayuda ocupa su propia fila; contador y botón quedan a la derecha */
+    .asistente__mensaje {
+        flex-basis: 100%;
+    }
+
+    .asistente__contador {
+        margin-left: auto;
+    }
+}

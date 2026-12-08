@@ -1,0 +1,144 @@
+/* Burbujas del chat: la del usuario a la derecha y la del asistente a la izquierda. */
+
+.mensaje {
+    display: flex;
+    gap: var(--espacio-3);
+    max-width: 85%;
+}
+
+.mensaje--usuario {
+    align-self: flex-end;
+    padding: var(--espacio-3) var(--espacio-4);
+    border-radius: var(--radio-md) var(--radio-md) var(--radio-sm) var(--radio-md);
+    background: var(--color-acento);
+    color: var(--color-sobre-acento);
+    white-space: pre-wrap;
+}
+
+.mensaje--asistente {
+    align-self: flex-start;
+}
+
+.mensaje__avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--color-acento);
+    border-radius: 50%;
+    background: var(--color-fondo);
+    color: var(--color-acento);
+    font-size: var(--texto-sm);
+    font-weight: 600;
+}
+
+.mensaje__cuerpo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espacio-2);
+    padding: var(--espacio-3) var(--espacio-4);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md) var(--radio-md) var(--radio-md) var(--radio-sm);
+    background: var(--color-superficie-alta);
+}
+
+.mensaje__modo {
+    padding: 0 var(--espacio-2);
+    border: 1px dashed var(--color-borde);
+    border-radius: var(--radio-sm);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-xs);
+}
+
+.mensaje__cita {
+    margin-left: 0.15em;
+    color: var(--color-acento);
+    font-family: var(--fuente-mono);
+    font-size: var(--texto-xs);
+    font-weight: 600;
+}
+
+/* Fuentes citadas como etiquetas */
+.mensaje__fuentes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-xs);
+}
+
+.mensaje__fuentes ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espacio-1);
+    padding: 0;
+    list-style: none;
+}
+
+.mensaje__fuentes li {
+    padding: 0 var(--espacio-2);
+    border: 1px solid rgb(34 211 238 / 0.4);
+    border-radius: var(--radio-pildora);
+    color: var(--color-acento);
+}
+
+.mensaje__nota {
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+}
+
+/* Variantes: abstención con borde ámbar punteado, error en rojo */
+.mensaje--sin-respaldo .mensaje__cuerpo {
+    border-style: dashed;
+    border-color: rgb(251 191 36 / 0.5);
+}
+
+.mensaje--error .mensaje__cuerpo {
+    border-color: rgb(248 113 113 / 0.5);
+}
+
+.mensaje--error .mensaje__texto {
+    color: var(--color-peligro);
+}
+
+/* Fila del trace_id */
+.mensaje__traza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-xs);
+}
+
+.mensaje__traza code {
+    overflow-wrap: anywhere;
+}
+
+.mensaje__copiar {
+    padding: 0 var(--espacio-2);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-sm);
+    background: transparent;
+    color: var(--color-acento);
+    font-size: var(--texto-xs);
+    cursor: pointer;
+}
+
+.mensaje__copiar:hover {
+    border-color: var(--color-acento);
+}
+
+/* En teléfonos el avatar se oculta para dejar todo el ancho al texto */
+@media (max-width: 520px) {
+    .mensaje {
+        max-width: 100%;
+    }
+
+    .mensaje__avatar {
+        display: none;
+    }
+}

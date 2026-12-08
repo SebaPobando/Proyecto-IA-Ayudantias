@@ -59,25 +59,6 @@
     font-size: var(--texto-xl);
 }
 
-/* Aviso de sección pendiente; se borra cuando la sección se implementa */
-.pendiente {
-    display: flex;
-    align-items: center;
-    gap: var(--espacio-4);
-    padding: var(--espacio-6);
-    border: 1px dashed var(--color-borde);
-    border-radius: var(--radio-md);
-    color: var(--color-texto-suave);
-}
-
-.pendiente__paso {
-    padding: var(--espacio-1) var(--espacio-2);
-    border-radius: var(--radio-sm);
-    background: var(--color-superficie-alta);
-    color: var(--color-acento);
-    font-size: var(--texto-sm);
-}
-
 /* Pie de página */
 .pie {
     margin-top: var(--espacio-7);

@@ -1,12 +1,8 @@
+import Asistente from './componentes/Asistente.jsx'
 import BuscadorCodigo from './componentes/BuscadorCodigo.jsx'
 import Catalogo from './componentes/Catalogo.jsx'
 import Encabezado from './componentes/Encabezado.jsx'
 import './App.css'
-
-// Secciones que se completan en los próximos pasos del roadmap.
-const SECCIONES_PENDIENTES = [
-  { id: 'asistente', titulo: 'Asistente', paso: 'P7', detalle: 'Preguntas al RAG con POST /consultas, con fuentes y trace_id.' },
-]
 
 const BENEFICIOS = ['Catálogo en vivo desde la API', 'Asistente que cita sus fuentes', 'Retiro en tienda']
 
@@ -52,17 +48,12 @@ function App() {
           <BuscadorCodigo />
         </section>
 
-        {SECCIONES_PENDIENTES.map((seccion) => (
-          <section key={seccion.id} id={seccion.id} className="seccion contenedor" aria-labelledby={`titulo-${seccion.id}`}>
-            <h2 id={`titulo-${seccion.id}`} className="seccion__titulo">
-              {seccion.titulo}
-            </h2>
-            <div className="pendiente">
-              <span className="pendiente__paso mono">{seccion.paso}</span>
-              <p>{seccion.detalle}</p>
-            </div>
-          </section>
-        ))}
+        <section id="asistente" className="seccion contenedor" aria-labelledby="titulo-asistente">
+          <h2 id="titulo-asistente" className="seccion__titulo">
+            Asistente
+          </h2>
+          <Asistente />
+        </section>
       </main>
 
       <footer className="pie">
