@@ -103,6 +103,61 @@ a:hover {
     transform: translateY(-1px);
 }
 
+/* Campo de texto de la tienda: lo usan el buscador y el asistente */
+.campo {
+    width: 100%;
+    padding: var(--espacio-3) var(--espacio-4);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    background: var(--color-fondo);
+    color: var(--color-texto);
+    transition:
+        border-color var(--transicion),
+        box-shadow var(--transicion);
+}
+
+.campo::placeholder {
+    color: var(--color-texto-suave);
+    opacity: 0.6;
+}
+
+.campo:focus-visible {
+    outline: none;
+    border-color: var(--color-acento);
+    box-shadow: var(--brillo-acento);
+}
+
+.campo[aria-invalid='true'] {
+    border-color: var(--color-peligro);
+}
+
+/* Botón desactivado mientras se espera una respuesta */
+.boton:disabled {
+    cursor: progress;
+    opacity: 0.6;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Avisos de estado: catálogo vacío, producto no encontrado, errores */
+.aviso {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espacio-4);
+    padding: var(--espacio-5);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    background: var(--color-superficie);
+    color: var(--color-texto-suave);
+}
+
+.aviso--error {
+    border-color: rgb(248 113 113 / 0.4);
+    color: var(--color-peligro);
+}
+
 /* Oculta un texto a la vista, pero lo deja disponible para lectores de pantalla */
 .visualmente-oculto {
     position: absolute;

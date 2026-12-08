@@ -1,10 +1,10 @@
+import BuscadorCodigo from './componentes/BuscadorCodigo.jsx'
 import Catalogo from './componentes/Catalogo.jsx'
 import Encabezado from './componentes/Encabezado.jsx'
 import './App.css'
 
 // Secciones que se completan en los próximos pasos del roadmap.
 const SECCIONES_PENDIENTES = [
-  { id: 'buscar', titulo: 'Buscar por código', paso: 'P6', detalle: 'Ficha de un producto con GET /productos/{codigo}.' },
   { id: 'asistente', titulo: 'Asistente', paso: 'P7', detalle: 'Preguntas al RAG con POST /consultas, con fuentes y trace_id.' },
 ]
 
@@ -43,6 +43,13 @@ function App() {
             Catálogo
           </h2>
           <Catalogo />
+        </section>
+
+        <section id="buscar" className="seccion contenedor" aria-labelledby="titulo-buscar">
+          <h2 id="titulo-buscar" className="seccion__titulo">
+            Buscar por código
+          </h2>
+          <BuscadorCodigo />
         </section>
 
         {SECCIONES_PENDIENTES.map((seccion) => (

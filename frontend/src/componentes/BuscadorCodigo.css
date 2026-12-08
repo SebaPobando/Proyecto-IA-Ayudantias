@@ -1,0 +1,85 @@
+/* Buscador: formulario a la izquierda y resultado a la derecha (abajo en móvil). */
+
+.buscador {
+    display: grid;
+    grid-template-columns: minmax(16rem, 1fr) 2fr;
+    align-items: start;
+    gap: var(--espacio-6);
+}
+
+.buscador__formulario {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+}
+
+.buscador__etiqueta {
+    font-weight: 500;
+}
+
+.buscador__fila {
+    display: flex;
+    gap: var(--espacio-2);
+}
+
+/* Campo angosto y grande: un código siempre tiene 3 caracteres */
+.buscador__campo {
+    flex: 1;
+    min-width: 0;
+    font-size: var(--texto-lg);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.buscador__mensaje {
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+}
+
+.buscador__mensaje--error {
+    color: var(--color-peligro);
+}
+
+.buscador__sugerencias {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espacio-2);
+    margin-top: var(--espacio-2);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+}
+
+/* Botones pequeños que completan el campo y buscan de inmediato */
+.sugerencia {
+    padding: var(--espacio-1) var(--espacio-2);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-sm);
+    background: var(--color-superficie);
+    color: var(--color-acento);
+    font-size: var(--texto-sm);
+    cursor: pointer;
+    transition: border-color var(--transicion);
+}
+
+.sugerencia:hover:not(:disabled) {
+    border-color: var(--color-acento);
+}
+
+.sugerencia:disabled {
+    cursor: progress;
+    opacity: 0.6;
+}
+
+/* Mientras busca, el resultado anterior se atenúa en vez de desaparecer */
+.buscador__resultado[aria-busy='true'] {
+    opacity: 0.5;
+    transition: opacity var(--transicion);
+}
+
+@media (max-width: 860px) {
+    .buscador {
+        grid-template-columns: 1fr;
+        gap: var(--espacio-5);
+    }
+}

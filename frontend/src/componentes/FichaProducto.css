@@ -1,0 +1,98 @@
+/* Ficha horizontal: vitrina a la izquierda y datos a la derecha. */
+
+.ficha {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) 2fr;
+    overflow: hidden;
+    border: 1px solid var(--color-acento);
+    border-radius: var(--radio-lg);
+    background: var(--color-superficie);
+    box-shadow: var(--brillo-acento);
+}
+
+.ficha__vitrina {
+    display: grid;
+    place-items: center;
+    border-right: 1px solid var(--color-borde);
+    background: radial-gradient(circle at 50% 45%, rgb(34 211 238 / 0.16), transparent 70%), var(--color-superficie-alta);
+    color: var(--color-acento);
+}
+
+.ficha__icono {
+    width: 5rem;
+    height: 5rem;
+}
+
+.ficha__datos {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espacio-2);
+    padding: var(--espacio-5);
+}
+
+.ficha__meta {
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+}
+
+.ficha__nombre {
+    font-size: var(--texto-xl);
+}
+
+.ficha__precio {
+    font-size: var(--texto-xl);
+    font-weight: 600;
+}
+
+/* El texto del corpus que respalda la ficha, citado con su fuente */
+.ficha__respaldo {
+    margin-top: var(--espacio-3);
+    padding: var(--espacio-3) var(--espacio-4);
+    border-left: 3px solid var(--color-acento);
+    border-radius: 0 var(--radio-sm) var(--radio-sm) 0;
+    background: var(--color-fondo);
+    font-size: var(--texto-sm);
+}
+
+.ficha__respaldo blockquote {
+    color: var(--color-texto);
+}
+
+.ficha__respaldo figcaption {
+    margin-top: var(--espacio-1);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-xs);
+}
+
+/* Agotado: misma lógica que la tarjeta del catálogo */
+.ficha--agotado {
+    border-color: var(--color-borde);
+    box-shadow: none;
+}
+
+.ficha--agotado .ficha__vitrina {
+    color: var(--color-texto-suave);
+    filter: grayscale(1);
+}
+
+.ficha--agotado .ficha__precio {
+    color: var(--color-texto-suave);
+}
+
+/* En pantallas angostas la vitrina pasa arriba */
+@media (max-width: 640px) {
+    .ficha {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha__vitrina {
+        padding-block: var(--espacio-5);
+        border-right: 0;
+        border-bottom: 1px solid var(--color-borde);
+    }
+
+    .ficha__icono {
+        width: 3.5rem;
+        height: 3.5rem;
+    }
+}

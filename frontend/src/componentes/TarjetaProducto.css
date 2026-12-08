@@ -85,33 +85,6 @@
     color: var(--color-texto-suave);
 }
 
-/* Etiqueta de stock con su punto de color */
-.stock {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--espacio-2);
-    font-size: var(--texto-sm);
-}
-
-.stock__punto {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: currentColor;
-}
-
-.stock--disponible {
-    color: var(--color-ok);
-}
-
-.stock--bajo {
-    color: var(--color-alerta);
-}
-
-.stock--agotado {
-    color: var(--color-peligro);
-}
-
 /* Tarjeta compacta para la grilla de dos columnas en teléfonos */
 @media (max-width: 520px) {
     .tarjeta__icono {

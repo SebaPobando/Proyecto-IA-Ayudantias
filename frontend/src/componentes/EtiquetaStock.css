@@ -1,0 +1,27 @@
+/* Etiqueta de stock: el color sale del nivel (disponible, bajo o agotado). */
+
+.stock {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espacio-2);
+    font-size: var(--texto-sm);
+}
+
+.stock__punto {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.stock--disponible {
+    color: var(--color-ok);
+}
+
+.stock--bajo {
+    color: var(--color-alerta);
+}
+
+.stock--agotado {
+    color: var(--color-peligro);
+}
