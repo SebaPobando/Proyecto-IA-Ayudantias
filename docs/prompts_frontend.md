@@ -192,4 +192,54 @@ Entrégame el mapa en ASCII, la ruta y el código completo de cada archivo, su e
 
 ---
 
+## Bloque 41 · Frontend Jengismart (4): buscador por código y asistente RAG
+
+**Grabación:** `Bloque 41 · Frontend Jengismart (4) - Buscador por código y asistente RAG`
+
+> En esta ayudantía construimos el buscador por código con la ficha del producto (paso 6) y el panel del asistente que conversa con el RAG (paso 7). Además, sacamos piezas repetidas a componentes compartidos, como la etiqueta de stock que ahora usan la tarjeta y la ficha.
+
+### 8. Pedir el buscador por código y la ficha del producto
+
+**Para qué sirve:** que el usuario escriba un código (por ejemplo `T01`) y vea la ficha completa del producto. El foco está en la **validación en dos capas**: el frontend revisa el formato antes de llamar a la API (misma regla que el backend), y la API responde si el producto existe. También pide reutilizar componentes en vez de copiar código del catálogo.
+
+**Antes de usarlo:** el catálogo del paso 5 debe funcionar y tener su commit. Revisa en tu backend qué formato de código acepta (en este proyecto: una letra mayúscula y dos dígitos) y qué responde ante un código inválido (422) o inexistente (404).
+
+```text
+El paso 5 funcionó: [resume lo que probaste, por ejemplo: se ven los N productos, los filtros funcionan, el SSD aparece agotado y con la API apagada se muestra el error con el botón para reintentar]. Ya hice el commit.
+
+Sigamos con el paso 6: el buscador por código y la ficha del producto.
+- Un campo para escribir el código, que valide el formato antes de llamar a la API con la misma regla del backend ([una letra mayúscula y dos dígitos, por ejemplo T01]).
+- Si el formato es inválido, mostrar el mensaje junto al campo sin llamar a la API.
+- Mostrar de forma amigable los errores de la API: [404 si el producto no existe y 422 si el formato no es válido].
+- Una ficha con los datos del producto: nombre, código, categoría, precio y stock.
+- Si la ficha repite algo que ya existe en el catálogo (por ejemplo la etiqueta de stock), sácalo a un componente compartido en vez de copiar el código.
+- Accesible con teclado y con mensajes que lean los lectores de pantalla.
+
+Entrégame el mapa en ASCII, la ruta y el código completo de cada archivo nuevo o modificado, su explicación y cómo probarlo con los casos de mi registro de pruebas ([T01, ABC y Z99]). Termina con el commit.
+```
+
+### 9. Pedir el panel del asistente (chat con RAG)
+
+**Para qué sirve:** es la pieza central del proyecto, porque muestra en la interfaz lo que hace el RAG. El prompt pide tres cosas que suelen olvidarse: **mostrar las fuentes** que respaldan cada respuesta, tratar la **abstención** ("no tengo información respaldada") como una respuesta válida y no como un error, y mostrar el **`trace_id`** para buscar la consulta en los logs del backend.
+
+**Antes de usarlo:** prueba el buscador del paso 6 con los tres casos y haz el commit. Revisa qué devuelve tu endpoint de consultas (en este proyecto: `respuesta`, `fuentes` y `trace_id`) y qué largo de pregunta acepta.
+
+```text
+El paso 6 funcionó: [resume lo que probaste, por ejemplo: T01 muestra la ficha, ABC muestra el error de formato sin llamar a la API y Z99 muestra que el producto no existe]. Ya hice el commit.
+
+Sigamos con el paso 7: el panel del asistente que conversa con el RAG mediante [POST /consultas].
+- Validar la pregunta antes de enviarla: [entre 3 y 500 caracteres], con un contador visible.
+- Mostrar la conversación como burbujas: las preguntas del usuario y las respuestas del asistente.
+- Mostrar las fuentes de cada respuesta como etiquetas.
+- Si la respuesta no trae fuentes, mostrarla como abstención ("no tengo información respaldada") y no como un error.
+- Mostrar el trace_id de cada respuesta con un botón para copiarlo.
+- Mientras se espera la respuesta: un indicador de carga, el botón de enviar deshabilitado y la opción de cancelar.
+- Algunas preguntas de ejemplo para que el usuario sepa qué preguntar.
+- Usar las funciones de src/api/cliente.js y los tokens CSS del sistema de diseño.
+
+Entrégame el mapa en ASCII, la ruta y el código completo de cada archivo, su explicación, cómo probarlo con los casos de mi registro de pruebas ([una pregunta con respuesta, una que el asistente deba rechazar y una demasiado corta]) y qué se ve con la API apagada. Termina con el commit.
+```
+
+---
+
 <!-- Los siguientes prompts se agregan debajo, en orden de ayudantía -->
